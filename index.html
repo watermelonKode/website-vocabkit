@@ -104,14 +104,11 @@
     .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px -8px rgba(124,106,255,0.7); }
 
     /* ===================== HERO ===================== */
-    .hero { position: relative; padding: 108px 0 96px; overflow: hidden; }
-    .glow {
-      position: absolute; top: -180px; left: 50%; transform: translateX(-50%);
-      width: 900px; height: 700px; pointer-events: none; z-index: 0;
-      background: radial-gradient(closest-side, rgba(124,106,255,0.30), rgba(124,106,255,0) 70%);
-      filter: blur(20px);
-    }
-    .hero .wrap { position: relative; z-index: 1; text-align: center; }
+    .hero { position:relative; padding:32px 0 34px; overflow:hidden; }
+    .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(20px,3vw,44px); align-items:center; text-align:left; max-width:1200px; }
+    .hero-copy { min-width:0; }
+    .hero-visual { min-width:0; width:100%; max-width:620px; justify-self:center; }
+    .hero-visual img { display:block; width:100%; height:auto; }
 
     .eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
@@ -133,6 +130,11 @@
     .sub { margin: 24px auto 0; max-width: 58ch; font-size: clamp(1.0625rem, 2.2vw, 1.25rem); color: var(--text-dim); line-height: 1.6; }
 
     .hero-actions { margin-top: 38px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .hero h1 { font-size:clamp(2.5rem,3.5vw,3rem); margin-left:0; margin-right:0; max-width:none; }
+    .hero h1 .hl { display:block; }
+    .hero .sub { margin-left:0; margin-right:0; font-size:clamp(1.0625rem,1.45vw,1.1875rem); }
+    .hero .hero-actions { justify-content:flex-start; margin-top:32px; }
 
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
@@ -229,8 +231,10 @@
       *, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
     }
 
+    @media (max-width:960px) { .hero { padding:56px 0 28px; } .hero .wrap { grid-template-columns:minmax(0,1fr); gap:24px; text-align:center; } .hero h1 { max-width:18ch; margin-left:auto; margin-right:auto; font-size:clamp(2.25rem,6vw,3.75rem); } .hero .sub { margin-left:auto; margin-right:auto; } .hero .hero-actions { justify-content:center; } .hero-visual { max-width:530px; } }
+
     @media (max-width: 760px) {
-      .hero { padding: 80px 0 60px; }
+      .hero { padding:48px 0 24px; } .hero .wrap { gap:22px; } .hero .hero-actions { margin-top:26px; gap:10px; } .hero-visual { max-width:460px; }
       .features { grid-template-columns: 1fr; gap: 0; }
       .feature { padding: 22px 0; border-top: 1px solid var(--border); }
       .feature:first-child { padding-top: 6px; }
@@ -261,9 +265,9 @@
 
   <!-- ===================== HERO ===================== -->
   <header class="hero" id="top">
-    <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>Coming Fall 2026</span>
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>Coming Soon</span>
       <h1>You already understand English. <span class="hl">Let's expand the words you can use.</span></h1>
       <p class="sub">VocabKit helps you grow your vocabulary through real sentences and meaningful context, so you can communicate more naturally, confidently, and precisely every day.</p>
       <div class="hero-actions">
@@ -272,6 +276,10 @@
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="#product" class="btn-ghost">See how it works</a>
+      </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/hero-showcase.webp" width="1164" height="1351" alt="VocabKit app home screen and vocabulary categories on two phones" loading="eager" fetchpriority="high" />
       </div>
     </div>
   </header>
